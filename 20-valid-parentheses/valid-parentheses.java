@@ -1,13 +1,22 @@
 class Solution {
     public boolean isValid(String s) {
+        Stack<Character> stack = new Stack<>();
 
-        while (s.contains("()") || s.contains("{}") || s.contains("[]")) {
+        for (char c : s.toCharArray()) {
+            if (c == '(' || c == '{' || c == '[') {
+                stack.push(c);
+            } else {
+                if (stack.isEmpty()) return false;
 
-            s = s.replace("()", "");
-            s = s.replace("{}", "");
-            s = s.replace("[]", "");
+                char top = stack.pop();
+
+                if (c == ')' && top != '(' ||
+                    c == '}' && top != '{' ||
+                    c == ']' && top != '[')
+                    return false;
+            }
         }
 
-        return s.isEmpty();
+        return stack.isEmpty();
     }
 }
