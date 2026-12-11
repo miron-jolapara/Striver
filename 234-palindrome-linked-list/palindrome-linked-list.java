@@ -3,34 +3,39 @@ class Solution {
         if (head == null || head.next == null)
             return true;
 
-        ListNode slow = head;
-        ListNode fast = head;
+        ListNode slow = head, fast = head;
 
-        // Find the middle
+        // Find middle
         while (fast.next != null && fast.next.next != null) {
             slow = slow.next;
             fast = fast.next.next;
         }
 
-        // Reverse the second half
+        // Reverse second half
         ListNode second = reverse(slow.next);
+        ListNode secondHead = second;
         ListNode first = head;
+
+        boolean palindrome = true;
 
         // Compare both halves
         while (second != null) {
-            if (first.val != second.val)
-                return false;
-
+            if (first.val != second.val) {
+                palindrome = false;
+                break;
+            }
             first = first.next;
             second = second.next;
         }
 
-        return true;
+        // Restore original list
+        slow.next = reverse(secondHead);
+
+        return palindrome;
     }
 
-    public ListNode reverse(ListNode head) {
-        ListNode prev = null;
-        ListNode curr = head;
+    private ListNode reverse(ListNode head) {
+        ListNode prev = null, curr = head;
 
         while (curr != null) {
             ListNode next = curr.next;
